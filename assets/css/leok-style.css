@@ -24,7 +24,7 @@
   --shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
 }
 
-/* Dark mode: chosen with the switch in the top bar, or following the system setting (Auto).
+/* Dark mode: follows the system setting until the visitor uses the switch in the top bar.
    The brand colours (top bar, accents, filled bars) stay; surfaces, text and lines change.
    _includes/head/custom.html sets data-theme on <html> before the page is drawn. */
 :root[data-theme="dark"] {
@@ -100,10 +100,9 @@ strong, b { color: var(--ink); }
 }
 .theme-toggle:hover, .theme-toggle:focus-visible { color: var(--topbar-accent); border-color: var(--topbar-accent); }
 .theme-toggle i { display: none; }
-:root:not([data-theme-pref]) .theme-icon-auto,
-:root[data-theme-pref="auto"] .theme-icon-auto,
-:root[data-theme-pref="light"] .theme-icon-light,
-:root[data-theme-pref="dark"] .theme-icon-dark { display: inline-block; }
+/* the icon shows the mode a click switches to: a moon in light mode, a sun in dark mode */
+:root:not([data-theme="dark"]) .theme-icon-to-dark,
+:root[data-theme="dark"] .theme-icon-to-light { display: inline-block; }
 
 /* ---------- Sidebar ---------- */
 .author__avatar img {

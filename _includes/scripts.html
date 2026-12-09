@@ -11,18 +11,16 @@
 </script>
 
 <script>
-  /* Colour mode switch in the top bar: cycles Auto (system) -> Light -> Dark. */
+  /* Light/dark switch in the top bar. */
   (function () {
     var btn = document.getElementById('theme-toggle');
     if (!btn || !window.siteTheme) return;
-    var NEXT = { auto: 'light', light: 'dark', dark: 'auto' };
-    var NAME = { auto: 'Auto (follows your system)', light: 'Light', dark: 'Dark' };
     function label() {
-      var p = siteTheme.pref(), text = 'Colour mode: ' + NAME[p] + '. Click for ' + NAME[NEXT[p]].replace(/ \(.*\)/, '') + '.';
+      var text = siteTheme.mode() === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
       btn.setAttribute('aria-label', text);
       btn.title = text;
     }
-    btn.addEventListener('click', function () { siteTheme.set(NEXT[siteTheme.pref()]); label(); });
+    btn.addEventListener('click', function () { siteTheme.toggle(); });
     window.addEventListener('themechange', label);
     label();
   })();
